@@ -1,5 +1,4 @@
-   /* Enhanced CSS with cafe colors and animations */
-        :root {
+ :root {
             --cream: #f5f1eb;
             --light-brown: #e6d7c3;
             --medium-brown: #d4b896;
@@ -19,6 +18,8 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
         body {
@@ -62,7 +63,7 @@
             100% { transform: translateX(100vw) translateY(-100px) rotate(360deg); }
         }
 
-        /* Navigation Bar */
+        /* Navigation Bar - Now with hide on scroll */
         .navbar {
             background: rgba(245, 241, 235, 0.95);
             backdrop-filter: blur(15px);
@@ -72,10 +73,19 @@
             justify-content: space-between;
             box-shadow: 0 8px 30px rgba(139, 99, 20, 0.2);
             border-bottom: 3px solid var(--light-brown);
-            position: sticky;
+            position: static;
             top: 0;
+            left: 0;
+            right: 0;
             z-index: 100;
             border-radius: 0 0 20px 20px;
+            transition: transform 0.3s ease-in-out;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .navbar.hidden {
+            transform: translateY(-100%);
         }
 
         .nav-brand {
@@ -126,11 +136,8 @@
             border: 2px solid transparent;
             position: relative;
             overflow: hidden;
-             margin-bottom: 18px; /* مسافة رأسية بين الأزرار */
+            margin-bottom: 18px;
             display: block;
-        }
-        .nav-link:not(:last-child) {
-          margin-left: 18px;
         }
 
         .nav-link::before {
@@ -160,17 +167,21 @@
         .score-display {
             background: linear-gradient(135deg, var(--coffee), var(--light-coffee));
             color: white;
-            padding: 12px 25px;
+            padding: 10px 20px;
             border-radius: 25px;
             font-weight: bold;
             box-shadow: 0 5px 20px rgba(139, 99, 20, 0.4);
             animation: scoreGlow 3s ease-in-out infinite alternate;
-             padding: 10px 20px;
         }
 
         @keyframes scoreGlow {
             from { box-shadow: 0 5px 20px rgba(139, 99, 20, 0.4); }
             to { box-shadow: 0 5px 30px rgba(139, 99, 20, 0.6), 0 0 20px rgba(139, 99, 20, 0.3); }
+        }
+
+        /* Add padding top to body to account for fixed navbar */
+        .main-content {
+            padding-top: 120px;
         }
 
         /* Pages */
@@ -275,44 +286,10 @@
             overflow: hidden;
         }
 
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(139, 99, 20, 0.1), transparent);
-            transition: left 0.6s;
-        }
-
-        .feature-card:hover::before {
-            left: 100%;
-        }
-
         .feature-card:hover {
             transform: translateY(-10px) scale(1.05);
             box-shadow: 0 20px 40px rgba(139, 99, 20, 0.25);
             background: rgba(255, 255, 255, 0.95);
-        }
-
-        .feature-card:nth-child(1) { animation: slideInLeft 1s ease-out 0.2s both; }
-        .feature-card:nth-child(2) { animation: slideInUp 1s ease-out 0.4s both; }
-        .feature-card:nth-child(3) { animation: slideInRight 1s ease-out 0.6s both; }
-
-        @keyframes slideInLeft {
-            from { opacity: 0; transform: translateX(-50px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        @keyframes slideInUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
         }
 
         .feature-icon {
@@ -360,24 +337,6 @@
             overflow: hidden;
         }
 
-        .game-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: rgba(139, 99, 20, 0.1);
-            border-radius: 50%;
-            transition: all 0.5s;
-            transform: translate(-50%, -50%);
-        }
-
-        .game-btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
         .game-btn:hover {
             transform: translateY(-8px) scale(1.03);
             box-shadow: 0 15px 35px rgba(139, 99, 20, 0.3);
@@ -389,6 +348,10 @@
         .game-btn:nth-child(4) { background: linear-gradient(135deg, var(--soft-purple), var(--soft-blue)); }
         .game-btn:nth-child(5) { background: linear-gradient(135deg, var(--soft-blue), var(--soft-green)); }
         .game-btn:nth-child(6) { background: linear-gradient(135deg, var(--soft-green), var(--soft-orange)); }
+        .game-btn:nth-child(7) { background: linear-gradient(135deg, var(--soft-pink), var(--soft-purple)); }
+        .game-btn:nth-child(8) { background: linear-gradient(135deg, var(--soft-orange), var(--soft-blue)); }
+        .game-btn:nth-child(9) { background: linear-gradient(135deg, var(--soft-green), var(--soft-pink)); }
+        .game-btn:nth-child(10) { background: linear-gradient(135deg, var(--soft-blue), var(--soft-orange)); }
 
         .game-btn-content {
             position: relative;
@@ -407,6 +370,39 @@
             color: var(--coffee);
             margin-bottom: 8px;
             font-weight: bold;
+        }
+
+        /* Game navigation */
+        .game-nav {
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: flex-start;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        .back-to-home-btn {
+            background: linear-gradient(135deg, var(--medium-brown), var(--coffee));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 12px 25px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 99, 20, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-to-home-btn:hover {
+            background: linear-gradient(135deg, var(--dark-brown), var(--light-coffee));
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(139, 99, 20, 0.4);
         }
 
         /* Game Pages Styles */
@@ -470,21 +466,6 @@
             overflow: hidden;
         }
 
-        .start-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .start-btn:hover::before {
-            left: 100%;
-        }
-
         .start-btn:hover {
             transform: translateY(-5px) scale(1.05);
             box-shadow: 0 15px 40px rgba(139, 99, 20, 0.5);
@@ -492,7 +473,8 @@
 
         /* Game specific styles */
         .memory-game-area, .math-game-area, .color-game-area, .pattern-game-area,
-        .animal-game-area, .sound-game-area {
+        .animal-game-area, .sound-game-area, .puzzle-game-area, .shape-game-area,
+        .word-game-area, .drawing-game-area {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -533,56 +515,127 @@
             box-shadow: 0 10px 25px rgba(139, 99, 20, 0.4);
         }
 
-        .math-question {
-            font-size: 3.5rem;
-            color: var(--coffee);
-            margin-bottom: 30px;
-            text-align: center;
-            padding: 30px;
-            background: var(--cream);
-            border-radius: 25px;
-            box-shadow: 0 8px 25px rgba(139, 99, 20, 0.2);
-            text-shadow: 1px 1px 2px rgba(139, 99, 20, 0.3);
-            animation: questionPulse 2s ease-in-out infinite alternate;
+        /* Puzzle Game Styles */
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-template-rows: repeat(3, 120px);
+            gap: 5px;
+            background: var(--medium-brown);
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(139, 99, 20, 0.3);
         }
 
-        @keyframes questionPulse {
-            from { transform: scale(1); }
-            to { transform: scale(1.02); }
+        .puzzle-piece {
+            background: var(--cream);
+            border: 2px solid var(--coffee);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .puzzle-piece:hover {
+            background: var(--light-brown);
+            transform: scale(1.05);
+        }
+
+        .puzzle-piece.empty {
+            background: var(--soft-orange);
+            opacity: 0.3;
+        }
+
+
+         /* Math Game Styles */
+        .math-question {
+            font-size: 2.5rem;
+            color: var(--coffee);
+            margin: 20px auto;
+            padding: 30px;
+            background: var(--cream);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(139, 99, 20, 0.2);
+            text-align: center;
+            min-width: 300px;
+            font-weight: bold;
         }
 
         .math-options {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            gap: 15px;
             max-width: 400px;
+            width: 100%;
         }
 
         .math-option {
             background: var(--soft-blue);
             border: 3px solid var(--medium-brown);
-            padding: 25px;
-            border-radius: 20px;
-            font-size: 2rem;
-            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 15px;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 20px rgba(139, 99, 20, 0.2);
-            font-family: inherit;
+            transition: all 0.3s ease;
+            font-size: 1.8rem;
             font-weight: bold;
+            color: var(--text-dark);
+            box-shadow: 0 5px 15px rgba(139, 99, 20, 0.2);
+            font-family: inherit;
         }
 
         .math-option:hover {
-            transform: translateY(-8px) scale(1.05);
-            box-shadow: 0 15px 30px rgba(139, 99, 20, 0.4);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(139, 99, 20, 0.3);
             background: var(--medium-brown);
             color: white;
         }
 
-        /* Animal game styles */
-        .animal-display {
-            width: 250px;
-            height: 250px;
+        /* Puzzle Game Styles */
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-template-rows: repeat(3, 120px);
+            gap: 5px;
+            background: var(--medium-brown);
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(139, 99, 20, 0.3);
+        }
+
+        .puzzle-piece {
+            background: var(--cream);
+            border: 2px solid var(--coffee);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .puzzle-piece:hover {
+            background: var(--light-brown);
+            transform: scale(1.05);
+        }
+
+        .puzzle-piece.empty {
+            background: var(--soft-orange);
+            opacity: 0.3;
+        }
+
+
+        /* Shape Game Styles */
+        .shape-display {
+            width: 200px;
+            height: 200px;
             border-radius: 20px;
             margin: 20px auto;
             box-shadow: 0 15px 40px rgba(139, 99, 20, 0.3);
@@ -590,64 +643,231 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 8rem;
+            font-size: 6rem;
             background: var(--cream);
-            animation: animalBounce 2s ease-in-out infinite alternate;
+            animation: shapeRotate 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes shapeRotate {
+            from { transform: rotate(-5deg) scale(1); }
+            to { transform: rotate(5deg) scale(1.05); }
+        }
+
+        .shape-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            max-width: 400px;
+        }
+
+        .shape-btn {
+            background: var(--soft-blue);
+            border: 3px solid var(--medium-brown);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(139, 99, 20, 0.2);
+        }
+
+        .shape-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(139, 99, 20, 0.3);
+            background: var(--medium-brown);
+        }
+
+         /* Animal/Sound Game Styles */
+        .animal-display, .sound-display {
+            font-size: 8rem;
+            margin: 20px auto;
+            padding: 30px;
+            background: var(--cream);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(139, 99, 20, 0.3);
+            text-align: center;
+            min-width: 200px;
+            animation: animalBounce 2s ease-in-out infinite;
         }
 
         @keyframes animalBounce {
-            from { transform: scale(1) rotate(-1deg); }
-            to { transform: scale(1.05) rotate(1deg); }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
 
-        .animal-options {
+        .animal-options, .sound-options {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 600px;
+        }
+
+        .animal-btn, .sound-btn {
+            background: var(--soft-purple);
+            border: 3px solid var(--medium-brown);
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            box-shadow: 0 5px 15px rgba(139, 99, 20, 0.2);
+            font-family: inherit;
+        }
+
+        .animal-btn:hover, .sound-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(139, 99, 20, 0.3);
+            background: var(--medium-brown);
+            color: white;
+        }
+
+        /* Drawing Game Styles */
+        .drawing-canvas {
+            border: 5px solid var(--medium-brown);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(139, 99, 20, 0.3);
+            background: white;
+            cursor: crosshair;
+        }
+
+        .drawing-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: var(--soft-pink);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(139, 99, 20, 0.2);
+        }
+
+        .color-picker {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid var(--medium-brown);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-picker:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(139, 99, 20, 0.3);
+        }
+
+        .brush-size {
+            padding: 10px 20px;
+            background: var(--cream);
+            border: 2px solid var(--medium-brown);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .brush-size:hover, .brush-size.active {
+            background: var(--medium-brown);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Word Game Styles */
+        .word-display {
+            font-size: 3rem;
+            color: var(--coffee);
+            margin: 20px auto;
+            padding: 30px;
+            background: var(--cream);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(139, 99, 20, 0.2);
+            text-align: center;
+            min-width: 300px;
+        }
+
+        .letter-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
             gap: 15px;
             max-width: 500px;
         }
 
-        .animal-btn {
+        .letter-btn {
             background: var(--soft-green);
             border: 3px solid var(--medium-brown);
-            padding: 20px 15px;
+            padding: 20px 10px;
             border-radius: 15px;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             font-weight: bold;
             color: var(--text-dark);
             box-shadow: 0 5px 15px rgba(139, 99, 20, 0.2);
         }
 
-        .animal-btn:hover {
-            transform: translateY(-5px) scale(1.08);
-            box-shadow: 0 10px 25px rgba(139, 99, 20, 0.3);
+        .letter-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(139, 99, 20, 0.3);
             background: var(--medium-brown);
             color: white;
         }
 
-        /* Sound game styles */
-        .sound-control {
-            background: linear-gradient(135deg, var(--soft-purple), var(--soft-blue));
-            border: none;
-            width: 150px;
-            height: 150px;
+        .letter-btn.used {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Drawing Game Styles */
+        .drawing-canvas {
+            border: 5px solid var(--medium-brown);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(139, 99, 20, 0.3);
+            background: white;
+            cursor: crosshair;
+        }
+
+        .drawing-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: var(--soft-pink);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(139, 99, 20, 0.2);
+        }
+
+        .color-picker {
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
+            border: 3px solid var(--medium-brown);
             cursor: pointer;
-            font-size: 4rem;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(139, 99, 20, 0.3);
-            margin: 20px;
         }
 
-        .sound-control:hover {
+        .color-picker:hover {
             transform: scale(1.1);
-            box-shadow: 0 15px 40px rgba(139, 99, 20, 0.4);
+            box-shadow: 0 5px 15px rgba(139, 99, 20, 0.3);
         }
 
-        .sound-control:active {
-            transform: scale(0.95);
+        .brush-size {
+            padding: 10px 20px;
+            background: var(--cream);
+            border: 2px solid var(--medium-brown);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .brush-size:hover, .brush-size.active {
+            background: var(--medium-brown);
+            color: white;
+            transform: scale(1.05);
         }
 
         /* Messages */
@@ -699,13 +919,12 @@
             60% { transform: translateY(-6px); }
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
         /* Responsive Design */
         @media (max-width: 768px) {
+            .main-content {
+                padding-top: 140px;
+            }
+
             .navbar {
                 flex-direction: column;
                 gap: 20px;
@@ -758,60 +977,13 @@
             }
 
             .memory-grid {
-                grid-template-columns: repeat(3, 80px);
+                grid-template-columns: repeat(4, 90px);
+                gap: 12px;
             }
 
             .memory-card {
-                width: 80px;
-                height: 80px;
-            }
-
-            .math-options {
-                grid-template-columns: 1fr;
-                max-width: 250px;
-            }
-
-            .animal-display {
-                width: 200px;
-                height: 200px;
-                font-size: 6rem;
+                width: 90px;
+                height: 90px;
+                font-size: 1.8rem;
             }
         }
-     .game-nav {
-    width: 100%;
-    padding: 15px 20px;
-    display: flex;
-    justify-content: flex-start; /* يضع الزر في بداية الحاوية (اليسار في العربي) */
-    box-sizing: border-box;
-}
-
-/* زر العودة للرئيسية */
-.back-to-home-btn {
-    background-color: var(--medium-brown);
-    color: var(--light-beige);
-    border: none;
-    border-radius: 15px;
-    padding: 10px 20px;
-    font-family: inherit; /* يستخدم نفس خط الموقع */
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 8px; /* مسافة بين الأيقونة والنص */
-}
-
-.back-to-home-btn:hover {
-    background-color: var(--dark-brown);
-    transform: translateY(-2px);
-}
-
-/* تعديل بسيط على game-header لإزالة أي تضارب */
-.game-header {
-    width: 100%;
-    text-align: center;
-    margin-bottom: 10px;
-    padding-top: 0; /* نلغي أي مسافة علوية قد تسبب مشاكل */
-}

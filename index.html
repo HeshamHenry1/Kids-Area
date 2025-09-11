@@ -2,13 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="stylesheet" href="main.css">
+    <script src="main.js" defer></script>
+
+    
     <title>🎮 ألعاب الذكاء للأطفال 🧠</title>
-    <link rel="stylesheet" href="src/css/main.css">
-    <script src="src/js/main.js" defer></script>
+    
 </head>
 <body>
-     <div class="container">
+    <div class="container">
         <!-- Floating background elements -->
         <div class="floating-bg" style="left: 10%; animation-delay: 0s;">🎈</div>
         <div class="floating-bg" style="left: 30%; animation-delay: 5s;">⭐</div>
@@ -17,7 +24,7 @@
         <div class="floating-bg" style="left: 90%; animation-delay: 20s;">🌈</div>
 
         <!-- Navigation Header -->
-        <nav class="navbar">
+        <nav class="navbar" id="navbar">
             <div class="nav-brand" onclick="showPage('home')">
                 <span class="nav-icon">🎮</span>
                 <span class="nav-title">ألعاب الذكاء</span>
@@ -44,207 +51,320 @@
                 <li class="nav-item">
                     <a href="#" onclick="showPage('sound')" class="nav-link">🔊 الأصوات</a>
                 </li>
+                <li class="nav-item">
+                    <a href="#" onclick="showPage('puzzle')" class="nav-link">🧩 الأحجية</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="showPage('shape')" class="nav-link">🔺 الأشكال</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="showPage('word')" class="nav-link">🔤 الكلمات</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="showPage('drawing')" class="nav-link">🎨 الرسم</a>
+                </li>
                 <li>
                     <div class="score-display">
-                <span id="navScore">النقاط: 0</span>
-            </div>
+                        <span id="navScore">النقاط: 0</span>
+                    </div>
                 </li>
             </ul>
-            
         </nav>
 
-        <!-- Home Page -->
-        <div id="homePage" class="page active">
-            <header class="hero-section">
-                <div class="hero-content">
-                    <h1 class="hero-title">🌟 مرحباً بك في عالم الألعاب السحري 🌟</h1>
-                    <p class="hero-subtitle">استكشف وتعلم واستمتع مع أجمل الألعاب التعليمية!</p>
-                    
-                    <div class="welcome-features">
-                        <div class="feature-card">
-                            <div class="feature-icon">🧠</div>
-                            <h3 class="feature-title">تنمية الذكاء</h3>
-                            <p class="feature-desc">ألعاب مصممة خصيصاً لتطوير قدراتك العقلية والمنطقية</p>
+        <div class="main-content">
+            <!-- Home Page -->
+            <div id="homePage" class="page active">
+                <header class="hero-section">
+                    <div class="hero-content">
+                        <h1 class="hero-title">🌟 مرحباً بك في عالم الألعاب السحري 🌟</h1>
+                        <p class="hero-subtitle">استكشف وتعلم واستمتع مع أجمل الألعاب التعليمية!</p>
+                        
+                        <div class="welcome-features">
+                            <div class="feature-card">
+                                <div class="feature-icon">🧠</div>
+                                <h3 class="feature-title">تنمية الذكاء</h3>
+                                <p class="feature-desc">ألعاب مصممة خصيصاً لتطوير قدراتك العقلية والمنطقية</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🎯</div>
+                                <h3 class="feature-title">تحديات ممتعة</h3>
+                                <p class="feature-desc">مستويات متدرجة تناسب جميع الأعمار والمهارات</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🏆</div>
+                                <h3 class="feature-title">نظام النقاط</h3>
+                                <p class="feature-desc">اجمع النقاط وتتبع تقدمك في جميع الألعاب</p>
+                            </div>
                         </div>
-                        <div class="feature-card">
-                            <div class="feature-icon">🎯</div>
-                            <h3 class="feature-title">تحديات ممتعة</h3>
-                            <p class="feature-desc">مستويات متدرجة تناسب جميع الأعمار والمهارات</p>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon">🏆</div>
-                            <h3 class="feature-title">نظام النقاط</h3>
-                            <p class="feature-desc">اجمع النقاط وتتبع تقدمك في جميع الألعاب</p>
+
+                        <div class="games-menu">
+                            <button class="game-btn" onclick="showPage('memory')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🧩</span>
+                                    <h3>لعبة الذاكرة</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('math')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🔢</span>
+                                    <h3>لعبة الحساب</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('color')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🎨</span>
+                                    <h3>لعبة الألوان</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('pattern')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🌈</span>
+                                    <h3>لعبة الأنماط</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('animal')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🐾</span>
+                                    <h3>لعبة الحيوانات</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('sound')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🔊</span>
+                                    <h3>لعبة الأصوات</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('puzzle')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🧩</span>
+                                    <h3>لعبة الأحجية</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('shape')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🔺</span>
+                                    <h3>لعبة الأشكال</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('word')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🔤</span>
+                                    <h3>لعبة الكلمات</h3>
+                                </div>
+                            </button>
+                            <button class="game-btn" onclick="showPage('drawing')">
+                                <div class="game-btn-content">
+                                    <span class="game-icon">🎨</span>
+                                    <h3>لعبة الرسم</h3>
+                                </div>
+                            </button>
                         </div>
                     </div>
+                </header>
+            </div>
 
-                    <div class="games-menu">
-                        <button class="game-btn" onclick="showPage('memory')">
-                            <div class="game-btn-content">
-                                <span class="game-icon">🧩</span>
-                                <h3>لعبة الذاكرة</h3>
-                            </div>
-                        </button>
-                        <button class="game-btn" onclick="showPage('math')">
-                            <div class="game-btn-content">
-                                <span class="game-icon">🔢</span>
-                                <h3>لعبة الحساب</h3>
-                            </div>
-                        </button>
-                        <button class="game-btn" onclick="showPage('color')">
-                            <div class="game-btn-content">
-                                <span class="game-icon">🎨</span>
-                                <h3>لعبة الألوان</h3>
-                            </div>
-                        </button>
-                        <button class="game-btn" onclick="showPage('pattern')">
-                            <div class="game-btn-content">
-                                <span class="game-icon">🌈</span>
-                                <h3>لعبة الأنماط</h3>
-                            </div>
-                        </button>
-                        <button class="game-btn" onclick="showPage('animal')">
-                            <div class="game-btn-content">
-                                <span class="game-icon">🐾</span>
-                                <h3>لعبة الحيوانات</h3>
-                            </div>
-                        </button>
-                        <button class="game-btn" onclick="showPage('sound')">
-                            <div class="game-btn-content">
-                                <span class="game-icon">🔊</span>
-                                <h3>لعبة الأصوات</h3>
-                            </div>
-                        </button>
+            <!-- Memory Game Page -->
+            <div id="memoryPage" class="page">
+               
+             
+                <div class="game-header">
+                    <h2>🧩 لعبة الذاكرة</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="memoryScore">0</span></span>
+                        <span class="stat">المحاولات: <span id="memoryTries">0</span></span>
                     </div>
                 </div>
-            </header>
-        </div>
-
-        <!-- Memory Game Page -->
-        <div id="memoryPage" class="page">
-             <div class="game-nav">
-        <button class="back-to-home-btn" onclick="showPage('home')">🏠 العودة للرئيسية</button>
-    </div>
-            <div class="game-header">
-                <h2>🧩 لعبة الذاكرة</h2>
-                <div class="game-stats">
-                    
-                    <span class="stat">النقاط: <span id="memoryScore">0</span></span>
-                    <span class="stat">المحاولات: <span id="memoryTries">0</span></span>
+                <div class="game-instructions">
+                    <p>اقلب البطاقات واعثر على الأزواج المتطابقة!</p>
                 </div>
-            </div>
-            <div class="game-instructions">
-                <p>اقلب البطاقات واعثر على الأزواج المتطابقة!</p>
-            </div>
-            <div id="memoryGameArea" class="memory-game-area">
-                <button onclick="startMemoryGame()" class="start-btn">ابدأ اللعبة</button>
-            </div>
-            <div id="memoryMessage" class="game-message"></div>
-        </div>
-
-        <!-- Math Game Page -->
-        <div id="mathPage" class="page">
-             <div class="game-nav">
-        <button class="back-to-home-btn" onclick="showPage('home')">🏠 العودة للرئيسية</button>
-    </div>
-            <div class="game-header">
-                <h2>🔢 لعبة الحساب</h2>
-                <div class="game-stats">
-                    <span class="stat">النقاط: <span id="mathScore">0</span></span>
-                    <span class="stat">الوقت: <span id="mathTimer">60</span>ث</span>
+                <div id="memoryGameArea" class="memory-game-area">
+                    <button onclick="startMemoryGame()" class="start-btn">ابدأ اللعبة</button>
                 </div>
+                <div id="memoryMessage" class="game-message"></div>
             </div>
-            <div class="game-instructions">
-                <p>حل المسائل الحسابية بأسرع ما يمكن!</p>
-            </div>
-            <div id="mathGameArea" class="math-game-area">
-                <button onclick="startMathGame()" class="start-btn">ابدأ اللعبة</button>
-            </div>
-            <div id="mathMessage" class="game-message"></div>
-        </div>
 
-        <!-- Color Game Page -->
-        <div id="colorPage" class="page">
-             <div class="game-nav">
-        <button class="back-to-home-btn" onclick="showPage('home')">🏠 العودة للرئيسية</button>
-    </div>
-            <div class="game-header">
-                <h2>🎨 لعبة الألوان</h2>
-                <div class="game-stats">
-                    <span class="stat">النقاط: <span id="colorScore">0</span></span>
-                    <span class="stat">المستوى: <span id="colorLevel">1</span></span>
+            <!-- Math Game Page -->
+            <div id="mathPage" class="page">
+           
+                <div class="game-header">
+                    <h2>🔢 لعبة الحساب</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="mathScore">0</span></span>
+                        <span class="stat">الوقت: <span id="mathTimer">60</span>ث</span>
+                    </div>
                 </div>
+                <div class="game-instructions">
+                    <p>حل المسائل الحسابية بأسرع ما يمكن!</p>
+                </div>
+                <div id="mathGameArea" class="math-game-area">
+                    <button onclick="startMathGame()" class="start-btn">ابدأ اللعبة</button>
+                </div>
+                <div id="mathMessage" class="game-message"></div>
             </div>
-            <div class="game-instructions">
-                <p>اختر اللون الصحيح بسرعة قبل انتهاء الوقت!</p>
-            </div>
-            <div id="colorGameArea" class="color-game-area">
-                <button onclick="startColorGame()" class="start-btn">ابدأ اللعبة</button>
-            </div>
-            <div id="colorMessage" class="game-message"></div>
-        </div>
 
-        <!-- Pattern Game Page -->
-        <div id="patternPage" class="page">
-             <div class="game-nav">
-        <button class="back-to-home-btn" onclick="showPage('home')">🏠 العودة للرئيسية</button>
-    </div>
-            <div class="game-header">
-                <h2>🌈 لعبة الأنماط</h2>
-                <div class="game-stats">
-                    <span class="stat">النقاط: <span id="patternScore">0</span></span>
-                    <span class="stat">المستوى: <span id="patternLevel">1</span></span>
+            <!-- Color Game Page -->
+            <div id="colorPage" class="page">
+               
+                <div class="game-header">
+                    <h2>🎨 لعبة الألوان</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="colorScore">0</span></span>
+                        <span class="stat">المستوى: <span id="colorLevel">1</span></span>
+                    </div>
                 </div>
+                <div class="game-instructions">
+                    <p>اختر اللون الصحيح بسرعة قبل انتهاء الوقت!</p>
+                </div>
+                <div id="colorGameArea" class="color-game-area">
+                    <button onclick="startColorGame()" class="start-btn">ابدأ اللعبة</button>
+                </div>
+                <div id="colorMessage" class="game-message"></div>
             </div>
-            <div class="game-instructions">
-                <p>ادرس النمط جيداً واختر الشكل المناسب لإكماله!</p>
-            </div>
-            <div id="patternGameArea" class="pattern-game-area">
-                <button onclick="startPatternGame()" class="start-btn">ابدأ اللعبة</button>
-            </div>
-            <div id="patternMessage" class="game-message"></div>
-        </div>
 
-        <!-- Animal Game Page -->
-        <div id="animalPage" class="page">
-             <div class="game-nav">
-        <button class="back-to-home-btn" onclick="showPage('home')">🏠 العودة للرئيسية</button>
-    </div>
-            <div class="game-header">
-                <h2>🐾 لعبة الحيوانات</h2>
-                <div class="game-stats">
-                    <span class="stat">النقاط: <span id="animalScore">0</span></span>
-                    <span class="stat">المستوى: <span id="animalLevel">1</span></span>
+            <!-- Pattern Game Page -->
+            <div id="patternPage" class="page">
+            
+                <div class="game-header">
+                    <h2>🌈 لعبة الأنماط</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="patternScore">0</span></span>
+                        <span class="stat">المستوى: <span id="patternLevel">1</span></span>
+                    </div>
                 </div>
+                <div class="game-instructions">
+                    <p>ادرس النمط جيداً واختر الشكل المناسب لإكماله!</p>
+                </div>
+                <div id="patternGameArea" class="pattern-game-area">
+                    <button onclick="startPatternGame()" class="start-btn">ابدأ اللعبة</button>
+                </div>
+                <div id="patternMessage" class="game-message"></div>
             </div>
-            <div class="game-instructions">
-                <p>شاهد الحيوان واختر اسمه الصحيح!</p>
-            </div>
-            <div id="animalGameArea" class="animal-game-area">
-                <button onclick="startAnimalGame()" class="start-btn">ابدأ اللعبة</button>
-            </div>
-            <div id="animalMessage" class="game-message"></div>
-        </div>
 
-        <!-- Sound Game Page -->
-        <div id="soundPage" class="page">
-             <div class="game-nav">
-        <button class="back-to-home-btn" onclick="showPage('home')">🏠 العودة للرئيسية</button>
-    </div>
-            <div class="game-header">
-                <h2>🔊 لعبة الأصوات</h2>
-                <div class="game-stats">
-                    <span class="stat">النقاط: <span id="soundScore">0</span></span>
-                    <span class="stat">المستوى: <span id="soundLevel">1</span></span>
+            <!-- Animal Game Page -->
+            <div id="animalPage" class="page">
+            
+                <div class="game-header">
+                    <h2>🐾 لعبة الحيوانات</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="animalScore">0</span></span>
+                        <span class="stat">المستوى: <span id="animalLevel">1</span></span>
+                    </div>
                 </div>
+                <div class="game-instructions">
+                    <p>شاهد الحيوان واختر اسمه الصحيح!</p>
+                </div>
+                <div id="animalGameArea" class="animal-game-area">
+                    <button onclick="startAnimalGame()" class="start-btn">ابدأ اللعبة</button>
+                </div>
+                <div id="animalMessage" class="game-message"></div>
             </div>
-            <div class="game-instructions">
-                <p>اضغط لسماع الصوت واختر الحيوان الصحيح!</p>
+
+            <!-- Sound Game Page -->
+            <div id="soundPage" class="page">
+              
+                <div class="game-header">
+                    <h2>🔊 لعبة الأصوات</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="soundScore">0</span></span>
+                        <span class="stat">المستوى: <span id="soundLevel">1</span></span>
+                    </div>
+                </div>
+                <div class="game-instructions">
+                    <p>اضغط لسماع الصوت واختر الحيوان الصحيح!</p>
+                </div>
+                <div id="soundGameArea" class="sound-game-area">
+                    <button onclick="startSoundGame()" class="start-btn">ابدأ اللعبة</button>
+                </div>
+                <div id="soundMessage" class="game-message"></div>
             </div>
-            <div id="soundGameArea" class="sound-game-area">
-                <button onclick="startSoundGame()" class="start-btn">ابدأ اللعبة</button>
+
+            <!-- Puzzle Game Page -->
+            <div id="puzzlePage" class="page">
+               
+                <div class="game-header">
+                    <h2>🧩 لعبة الأحجية</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="puzzleScore">0</span></span>
+                        <span class="stat">الحركات: <span id="puzzleMoves">0</span></span>
+                    </div>
+                </div>
+                <div class="game-instructions">
+                    <p>رتب الأرقام من 1 إلى 8 في المكان الصحيح!</p>
+                </div>
+                <div id="puzzleGameArea" class="puzzle-game-area">
+                    <button onclick="startPuzzleGame()" class="start-btn">ابدأ اللعبة</button>
+                </div>
+                <div id="puzzleMessage" class="game-message"></div>
             </div>
-            <div id="soundMessage" class="game-message"></div>
+
+            <!-- Shape Game Page  -->
+            <div id="shapePage" class="page">
+             
+                <div class="game-header">
+                    <h2>🔺 لعبة الأشكال</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="shapeScore">0</span></span>
+                        <span class="stat">المستوى: <span id="shapeLevel">1</span></span>
+                    </div>
+                </div>
+                <div class="game-instructions">
+                    <p>انظر للشكل واختر اسمه الصحيح!</p>
+                </div>
+                <div id="shapeGameArea" class="shape-game-area">
+                    <button onclick="startShapeGame()" class="start-btn">ابدأ اللعبة</button>
+                </div>
+                <div id="shapeMessage" class="game-message"></div>
+            </div>
+
+            <!-- Word Game Page  -->
+            <div id="wordPage" class="page">
+              
+                <div class="game-header">
+                    <h2>🔤 لعبة الكلمات</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="wordScore">0</span></span>
+                        <span class="stat">المستوى: <span id="wordLevel">1</span></span>
+                    </div>
+                </div>
+                <div class="game-instructions">
+                    <p>اختر الحروف لتكوين الكلمة المطلوبة!</p>
+                </div>
+                <div id="wordGameArea" class="word-game-area">
+                    <button onclick="startWordGame()" class="start-btn">ابدأ اللعبة</button>
+                </div>
+                <div id="wordMessage" class="game-message"></div>
+            </div>
+
+            <!-- Drawing Game Page  -->
+            <div id="drawingPage" class="page">
+              
+                <div class="game-header">
+                    <h2>🎨 لعبة الرسم</h2>
+                    <div class="game-stats">
+                        <span class="stat">النقاط: <span id="drawingScore">0</span></span>
+                        <span class="stat">الرسوم: <span id="drawingCount">0</span></span>
+                    </div>
+                </div>
+                <div class="game-instructions">
+                    <p>ارسم ما تريد واستخدم الألوان المختلفة!</p>
+                </div>
+                <div id="drawingGameArea" class="drawing-game-area">
+                    <canvas id="drawingCanvas" class="drawing-canvas" width="400" height="300"></canvas>
+                    <div class="drawing-controls">
+                        <div class="color-picker" style="background: #000000" onclick="setDrawColor('#000000')"></div>
+                        <div class="color-picker" style="background: #ff0000" onclick="setDrawColor('#ff0000')"></div>
+                        <div class="color-picker" style="background: #00ff00" onclick="setDrawColor('#00ff00')"></div>
+                        <div class="color-picker" style="background: #0000ff" onclick="setDrawColor('#0000ff')"></div>
+                        <div class="color-picker" style="background: #ffff00" onclick="setDrawColor('#ffff00')"></div>
+                        <div class="color-picker" style="background: #ff00ff" onclick="setDrawColor('#ff00ff')"></div>
+                        <div class="brush-size active" onclick="setBrushSize(3)">صغير</div>
+                        <div class="brush-size" onclick="setBrushSize(8)">متوسط</div>
+                        <div class="brush-size" onclick="setBrushSize(15)">كبير</div>
+                        <button class="start-btn" onclick="clearCanvas()" style="padding: 10px 20px; font-size: 1rem;">امسح</button>
+                    </div>
+                </div>
+                <div id="drawingMessage" class="game-message"></div>
+            </div>
         </div>
 
         <!-- Footer -->
@@ -252,3 +372,4 @@
             <p>🎈 تم التطوير بحب للأطفال الأذكياء 💖</p>
         </footer>
     </div>
+
